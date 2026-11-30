@@ -7,6 +7,14 @@ All significant commits, architectural reorganizations, and cross-agent updates 
 
 ## Log Entries
 
+### [2026-11-30T17:15:06+05:30] Paper shredder replacement
+
+- **Commit** `3c563684` (`feat(preprint): replace the paper shredder`)
+- **Agent and branch** Codex on `codex/preprint-shredder`, based on `d62d6678`
+- **Change** Replaced the useLayouts effect with a Preprint-styled port of the MIT [Ruji Labs Shredder](https://motion.rujilabs.com/patterns/shredder/). The viewport-visible paper feeds into the cutter and drops as printed strips before the existing cursor swarm takes over. Added Escape and visible Cancel during the feed, focus continuity through the handoff, and recovery when the swarm script is unavailable.
+- **Verification** `npm run check` passed with 50 unit tests and 8 built pages. CI-settings `npm run test:browser` exited 0 across Chromium, Firefox and WebKit with 120 first-pass results, four expected skips and two WebKit passes on retry. All shredder cases passed on the first attempt in the three engines. Local preview and visual capture verified.
+- **Status** Writer released. Local commits.
+
 ### [2026-11-22] - Shred & rebuild button (Preprint)
 - **Agent**: Claude (Claude Code desktop session)
 - **Branch**: `feat/shred-swarm`, base `e26a5835` (main after PR #6)

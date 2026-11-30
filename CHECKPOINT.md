@@ -1,5 +1,17 @@
 # Portfolio rebuild checkpoint
 
+## Paper shredder replacement: 2026-11-30
+
+- Status: complete locally. Writer released by Codex. Isolated worktree `portfolio-shredder` on `codex/preprint-shredder`, based on `d62d6678` (verified `origin/main`). Source commit `3c5636844f5bca8aac5c154c023de00597102065`, followed by the checkpoint and VCS log commit.
+- Objective: replace the current useLayouts shredder in Preprint. Preserve the earlier owner brief to reuse an existing component, feed the research paper through it and hand the page to the existing cursor swarm. Preserve F1, boot, published content, route and scroll.
+- Decisions: adapted Ruji Labs Motion Patterns' original MIT Shredder at `9165e0b97a392ff8915ab797f0363b209fca44c9` using native Web Animations. It feeds the viewport-visible part of the research paper, produces 12 strips of its actual printed content, moves keyboard focus through cancellation and swarm controls, and keeps the existing desktop and motion gating. The trigger follows F1 in tab order. The linked Squareone skill informed component conventions.
+- Changed files: `src/components/PaperShredder.astro`, `src/layouts/SiteLayout.astro`, `src/scripts/shredder.ts`, `src/scripts/shred-swarm.ts`, `src/styles/shredder.css`, `src/styles/preprint.css`, `public/licenses/motion-patterns.txt`, `tests/browser/preprint.spec.ts`, `docs/design/DESIGN.md`, `docs/vcs-log.md` and this checkpoint.
+- `npm ci --no-audit --no-fund` passed on Node 24.22.0. Restored the controller's TypeScript module marker after an intermediate typecheck failure. Final `npm run check` passed with 61 files and zero diagnostics, clean lint, 50/50 unit tests, 8 pages, 255 internal references and 9.7 KB gzip home JS. `git diff --cached --check` passed.
+- CI-settings `npm run test:browser` exited 0 on dedicated ports 4410/4412. Content fixtures passed. Across Chromium, Firefox and WebKit, 120 tests passed on their first attempt, four were skipped by existing browser conditions, and two WebKit tests passed on retry (F1 transition timeout waiting for its theme attribute, plus the image/caption/metrics fixture timeout). All shredder cases passed on their first attempt in all three engines. First-attempt traces remain in the ignored `test-results/` directory.
+- Final Chromium capture showed 12 strips and zero uncaught errors. A focused preview probe passed clickable Cancel, retry, swarm keyboard focus, Escape return and the served MIT notice. Screenshot and recording are under `%TEMP%/portfolio-shredder-preview`.
+- Only task process still running is the local production preview at `http://127.0.0.1:4414/?mode=preprint` (session 28777, Node PID 12076). Browser suite and reviewers finished. No outstanding implementation, approvals or dependencies. GitHub CI, hosted deployment, and native devices were outside this local verification.
+- Pickup: open the isolated worktree on `codex/preprint-shredder` and use the local preview's Shred & rebuild button. To reopen the built preview, set `PORT` to `4414` and run `npm run start` in that worktree. Both commits are local.
+
 ## Shred & rebuild button: 2026-11-22 (branch `feat/shred-swarm`, from `e26a5835`)
 
 - Objective (owner): a button that shreds the whole research paper like a shredder (use an existing component, not a home-made one), then the owner's swarm-cursors tool rebuilds it.
