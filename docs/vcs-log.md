@@ -7,6 +7,13 @@ All significant commits, architectural reorganizations, and cross-agent updates 
 
 ## Log Entries
 
+### [2026-11-30T17:23:59+05:30] Shredder pacing and swarm fade
+
+- **Commit** `192cce71` on `codex/preprint-shredder` with Codex as writer
+- **Change** Extended the visible alignment, feed and drop by 1.5 seconds. The existing swarm fades across the resting shredder, and the rig retires at full incoming opacity. Escape during the overlap restores the page without bringing the rig back.
+- **Verification** `npm run check` passed with 50 unit tests and a verified production build. All 18 focused browser scenarios passed in Chromium, Firefox and WebKit. The local Chromium frame probe confirmed the two layers overlap and cancellation restores focus.
+- **Status** Pushed and opened [PR #8](https://github.com/Adeel0-0/portfolio/pull/8) into `main`. Writer released.
+
 ### [2026-11-30T17:15:06+05:30] Paper shredder replacement
 
 - **Commit** `3c563684` (`feat(preprint): replace the paper shredder`)

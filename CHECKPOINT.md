@@ -1,5 +1,15 @@
 # Portfolio rebuild checkpoint
 
+## Shredder pacing and PR: 2026-11-30
+
+- Complete. Writer released by Codex. Worktree `portfolio-shredder`, branch `codex/preprint-shredder`, base `d62d6678`, starting HEAD `f5513867`. The owner approved the prior design and requested a 1–2 second extension, a cleaner disappearance, a push and a PR to `main`.
+- Decision: spend the added time feeding and dropping the paper. Keep the machine visible and let the incoming swarm desk cover it during the existing opacity transition. Keep Escape, retry and missing-script recovery.
+- Changed `src/scripts/shredder.ts`, `src/scripts/shred-swarm.ts`, `src/styles/shredder.css`, `docs/design/DESIGN.md`, `tests/browser/preprint.spec.ts`, `docs/vcs-log.md` and this checkpoint. Added 1500 ms to visible alignment, feed and drop. The swarm starts 1300 ms later once the old 200 ms fade is removed. The outgoing stage remains under the incoming desk until the desk is opaque.
+- Final `npm run check` passed with 61 files, zero diagnostics, clean lint, 50 unit tests, 8 pages, 255 verified references and 9.9 KB gzip home JS. The focused CI-settings `npm run test:browser -- tests/browser/preprint.spec.ts` exited 0 on 4410/4412 with 18/18 first-attempt passes across Chromium, Firefox and WebKit, plus the content build fixture. The full local browser suite was run on the original replacement before this follow-up. GitHub CI will run the full suite on the PR.
+- The production preview on 4414 (Node PID 12076) serves the new build. A Chromium frame probe measured 3664 ms to the swarm, observed both layers in the same fade, verified the stage retired at incoming opacity 1, and passed Escape during the overlap with focus restored. Updated recording at `%TEMP%/portfolio-shredder-preview/shredder-smoother.webm`.
+- Source commit `192cce715ee9cbb81d994a285cef9377430a2914` was pushed, followed by the VCS log and checkpoint commit. Opened [PR #8](https://github.com/Adeel0-0/portfolio/pull/8) from `codex/preprint-shredder` into `main`. GitHub CI and Vercel preview were pending when the PR opened. No failed local checks or outstanding implementation/approval. The preview is the only local task process still active.
+- Pickup: open PR #8 or inspect the current hosted status with `gh pr checks 8 --repo Adeel0-0/portfolio`. Reload the desktop local preview on 4414 to see the updated timing.
+
 ## Paper shredder replacement: 2026-11-30
 
 - Status: complete locally. Writer released by Codex. Isolated worktree `portfolio-shredder` on `codex/preprint-shredder`, based on `d62d6678` (verified `origin/main`). Source commit `3c5636844f5bca8aac5c154c023de00597102065`, followed by the checkpoint and VCS log commit.
