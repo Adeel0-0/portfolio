@@ -9,9 +9,9 @@
 import "../styles/shredder.css";
 
 const STRIPS = 12;
-const ALIGN_MS = 390;
-const FEED_MS = 1120;
-const DROP_MS = 470;
+const ALIGN_MS = 480;
+const FEED_MS = 2150;
+const DROP_MS = 850;
 
 export async function shredPaper(
   rig: HTMLElement,
@@ -19,7 +19,6 @@ export async function shredPaper(
   footer: HTMLElement,
   signal: AbortSignal,
 ) {
-  const scene = rig.querySelector<HTMLElement>(".shred-scene")!;
   const feed = rig.querySelector<HTMLElement>(".shred-feed")!;
   const head = rig.querySelector<HTMLElement>(".shred-head")!;
   const out = rig.querySelector<HTMLElement>(".shred-out")!;
@@ -134,9 +133,4 @@ export async function shredPaper(
     ], timeline).finished;
   });
   await Promise.all([paper.finished, ...cuts]);
-  await scene.animate([{ opacity: 1 }, { opacity: 0 }], {
-    duration: 200,
-    easing: "ease-in",
-    fill: "forwards",
-  }).finished;
 }

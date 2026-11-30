@@ -17,7 +17,8 @@
 > strips into a basket. The stage adapts the MIT-licensed
 > [Ruji Labs Shredder](https://motion.rujilabs.com/patterns/shredder/) and
 > hands off to the owner's cursor swarm (`public/swarm-cursors.js`).
-> Both effects load on intent. Cancel or Escape restores the paper.
+> The resting shredder dissolves as the swarm's desk fades in. Both effects
+> load on intent. Cancel or Escape restores the paper.
 > Available above 760px with a fine pointer, JavaScript and full motion.
 
 Date: 2026-11-05. Source brief: owner's `PORTFOLIO-REDESIGN-PROMPT.md`, with the

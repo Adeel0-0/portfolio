@@ -82,14 +82,39 @@ test("Shred & rebuild can be cancelled before feeding the printed paper to the s
   await expect(button).toBeFocused();
   expect(await page.evaluate(() => scrollY)).toBe(originalScroll);
 
+  await button.evaluate((trigger) => {
+    let activatedAt: number | undefined;
+    trigger.addEventListener(
+      "click",
+      () => { activatedAt = performance.now(); },
+      { capture: true, once: true },
+    );
+    window.addEventListener(
+      "swarm:start",
+      () => {
+        const scene = document.querySelector(".shred-rig .shred-scene");
+        if (activatedAt !== undefined) {
+          trigger.dataset.shredElapsed = String(performance.now() - activatedAt);
+        }
+        if (scene) trigger.dataset.shredSceneOpacity = getComputedStyle(scene).opacity;
+      },
+      { once: true },
+    );
+  });
   await page.keyboard.press("Enter");
   await expect(rig.locator(".shred-head")).toBeVisible();
   await expect(rig.locator(".shred-strip").first()).toContainText(
     "Engineering Useful Intelligence",
   );
   await expect(page.locator("#sec-intro")).toHaveCount(1);
-  // Then the swarm engine takes over with the real page intact underneath.
+  // The swarm starts over the resting machine, with the real page intact underneath.
   await expect(swarm).toHaveCount(1, { timeout: 15000 });
+  const handoff = await button.evaluate((trigger) => ({
+    elapsed: Number(trigger.dataset.shredElapsed),
+    opacity: trigger.dataset.shredSceneOpacity,
+  }));
+  expect(handoff.elapsed).toBeGreaterThanOrEqual(3250);
+  expect(handoff.opacity).toBe("1");
   await expect(swarm.getByRole("button", { name: "Exit rebuild" })).toBeFocused();
   expect(
     await page.evaluate(() => ({
@@ -97,6 +122,8 @@ test("Shred & rebuild can be cancelled before feeding the printed paper to the s
       transform: getComputedStyle(document.querySelector("#site-shell")!).transform,
     })),
   ).toEqual({ animations: 0, transform: "none" });
+  await expect(rig).toHaveCount(0);
+  await expect(swarm).toHaveCount(1);
   await page.keyboard.press("Escape");
   await expect(swarm).toHaveCount(0, { timeout: 5000 });
   await expect(rig).toHaveCount(0);

@@ -96,13 +96,21 @@ function bindShredder(
     const cancelButton = rig.querySelector<HTMLButtonElement>(".shred-cancel")!;
     let engine: Swarm | undefined;
     let revealTimer: number | undefined;
+    let swarmExit: MutationObserver | undefined;
     let returnFocus = true;
     let outcome = "Paper restored.";
     const initialScroll = { x: scrollX, y: scrollY };
 
+    const removeRig = () => {
+      clearTimeout(revealTimer);
+      swarmExit?.disconnect();
+      rig.remove();
+    };
     const cancel = () => {
-      if (engine?.isRunning()) engine.stop(false);
-      else if (!engine) session.abort();
+      if (engine?.isRunning()) {
+        removeRig();
+        engine.stop(false);
+      } else if (!engine) session.abort();
     };
     const cancelled = new Promise<null>((resolve) =>
       signal.addEventListener("abort", () => resolve(null), { once: true }),
@@ -148,10 +156,16 @@ function bindShredder(
       if (signal.aborted || !available()) return;
       if (!ready) {
         outcome = "Paper restored. The rebuild animation is unavailable.";
+        await rig.animate([{ opacity: 1 }, { opacity: 0 }], {
+          duration: 320,
+          easing: "ease-out",
+          fill: "forwards",
+        }).finished;
         return;
       }
 
-      rig.classList.add("is-covering");
+      rig.classList.add("is-handoff");
+      cancelButton.inert = true;
       const exited = new Promise<void>((resolve) =>
         window.addEventListener("swarm:exit", () => resolve(), { once: true, signal }),
       );
@@ -160,6 +174,20 @@ function bindShredder(
       if (!engine.isRunning()) return;
 
       const swarmView = document.querySelector("swarm-rebuild");
+      const swarmDesk = swarmView?.shadowRoot?.querySelector<HTMLElement>(".bg");
+      if (swarmView && swarmDesk) {
+        // The incoming desk fades over the opaque stage. Keep the parked
+        // shredder visible underneath until the swarm completely covers it.
+        swarmDesk.addEventListener("transitionend", (event) => {
+          if (event.propertyName === "opacity") removeRig();
+        }, { signal });
+        void getComputedStyle(swarmDesk).opacity;
+        // Escape and the swarm's own controls can close it during the overlap.
+        swarmExit = new MutationObserver(() => {
+          if (!engine?.isRunning()) removeRig();
+        });
+        swarmExit.observe(swarmView, { attributeFilter: ["style"] });
+      }
       const exitButton = swarmView?.shadowRoot?.querySelector<HTMLButtonElement>('[data-a="close"]');
       if (exitButton) {
         exitButton.setAttribute("aria-label", "Exit rebuild");
@@ -171,8 +199,7 @@ function bindShredder(
         }, { signal });
       }
       status.textContent = "The cursor swarm is rebuilding the paper.";
-      // The existing swarm fades in its desk over 500 ms on its next frame.
-      revealTimer = window.setTimeout(() => rig.remove(), 580);
+      revealTimer = window.setTimeout(removeRig, 1000);
       await exited;
     } catch {
       if (!signal.aborted) {
@@ -180,10 +207,9 @@ function bindShredder(
         cancel();
       }
     } finally {
-      clearTimeout(revealTimer);
       theme.disconnect();
       session.abort();
-      rig.remove();
+      removeRig();
       trigger.removeAttribute("aria-disabled");
       busy = false;
       status.textContent = outcome;
