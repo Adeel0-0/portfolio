@@ -6,6 +6,7 @@ import "../styles/modes.css";
 import "../styles/preprint.css";
 import "../styles/transition.css";
 import "../styles/boot.css";
+import PaperShredder from "../components/PaperShredder.astro";
 import { person } from "../data/site";
 import { BOOT } from "../lib/boot-sequence";
 import { THEME_COLORS } from "../lib/theme-state";
@@ -150,15 +151,6 @@ const links = [
           </nav>
           <div class="header-actions">
             <button
-              class="shred-toggle mode-minimal"
-              id="shred-toggle"
-              type="button"
-              data-swarm-ignore
-              hidden
-            >
-              Shred &amp; rebuild
-            </button>
-            <button
               class="theme-toggle"
               id="theme-toggle"
               type="button"
@@ -180,6 +172,7 @@ const links = [
               <span>F1 mode</span>
               <span class="toggle-state" aria-hidden="true"></span>
             </button>
+            <PaperShredder />
             <details class="mobile-menu">
               <summary>
                 Menu <span aria-hidden="true">+</span>
@@ -266,7 +259,6 @@ const links = [
       import "../scripts/f1-backdrop";
       import "../scripts/racing-loader";
       import "../scripts/xref";
-      import "../scripts/shred-swarm";
     </script>
   </body>
 </html>

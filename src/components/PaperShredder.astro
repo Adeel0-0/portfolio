@@ -1,0 +1,28 @@
+<button class="shred-toggle mode-minimal" id="shred-toggle" type="button" data-swarm-ignore hidden>
+  <span class="shred-toggle-icon" aria-hidden="true"></span>
+  Shred &amp; rebuild
+</button>
+
+<template id="shredder-template">
+  <div class="shred-rig" data-swarm-ignore>
+    <div class="shred-scene" aria-hidden="true" inert>
+      <div class="shred-feed"></div>
+      <div class="shred-head">
+        <span class="shred-mouth"></span>
+        <span class="shred-light"></span>
+      </div>
+      <div class="shred-out">
+        <div class="shred-bin"></div>
+      </div>
+    </div>
+    <button class="shred-cancel" type="button" aria-label="Cancel shredding">
+      Cancel <kbd aria-hidden="true">Esc</kbd>
+    </button>
+  </div>
+</template>
+
+<span id="shred-status" class="sr-only" role="status" data-swarm-ignore></span>
+
+<script>
+  import "../scripts/shred-swarm";
+</script>
