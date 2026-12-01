@@ -1,0 +1,159 @@
+/* Shredder stage, adapted from Ruji Labs Motion Patterns (MIT; see shredder.ts). */
+.shred-rig {
+  --shred-metal: #333c37;
+  --shred-edge: #68766b;
+  position: fixed;
+  inset: 0;
+  z-index: 2147482000;
+  overflow: hidden;
+  background: var(--pp-desk);
+  color: var(--pp-ink);
+}
+
+.shred-rig.is-handoff {
+  pointer-events: none;
+}
+
+.shred-scene,
+.shred-feed {
+  position: absolute;
+  inset: 0;
+}
+
+.shred-feed {
+  bottom: auto;
+  height: var(--shred-slot-y);
+  overflow: hidden;
+}
+
+.shred-document {
+  position: absolute;
+  overflow: hidden;
+  transform-origin: top left;
+  background: var(--pp-paper);
+  color: var(--pp-ink);
+  font-size: 16px;
+  line-height: 1.5;
+  pointer-events: none;
+}
+
+.shred-feed .shred-document {
+  box-shadow: var(--pp-shadow);
+}
+
+:root:not([data-theme="f1"]) .shred-document > :is(main, .site-footer) {
+  position: absolute;
+  inset-inline: 0;
+  width: 100%;
+  margin: 0;
+  clip-path: none;
+  box-shadow: none;
+}
+
+.shred-document p {
+  color: var(--pp-ink);
+}
+
+.shred-head,
+.shred-out {
+  position: absolute;
+  inset-inline: var(--shred-machine-inset);
+}
+
+.shred-head {
+  z-index: 2;
+  top: calc(var(--shred-slot-y) - 9px);
+  height: 49px;
+  border: 1px solid var(--shred-metal);
+  border-radius: 12px 12px 8px 8px;
+  background: linear-gradient(#626e64 0 22%, #464f48 24%, var(--shred-metal) 82%);
+  box-shadow:
+    inset 0 1px 0 #acbaad,
+    inset 0 -5px 0 #242b27,
+    0 8px 15px -4px rgb(29 33 29 / 52%);
+}
+
+.shred-mouth {
+  position: absolute;
+  inset: 4px 14px auto;
+  height: 12px;
+  border: 1px solid #1c2420;
+  border-radius: 3px;
+  background:
+    linear-gradient(#0e1411 0 28%, transparent 80%),
+    repeating-linear-gradient(90deg, #202923 0 5px, var(--shred-edge) 5px 7px);
+  box-shadow: 0 1px 0 #89958a, inset 0 3px 4px #0e1411;
+}
+
+.shred-light {
+  position: absolute;
+  inset: auto 17px 12px auto;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #cce59b;
+  box-shadow: 0 0 0 2px #222a25, 0 0 10px #a9ca75;
+}
+
+.shred-out {
+  top: calc(var(--shred-slot-y) + 39px);
+  bottom: 64px;
+  min-height: 18px;
+  overflow: hidden;
+  margin-inline: 11px;
+  border-radius: 0 0 18px 18px;
+  background: linear-gradient(rgb(42 54 45 / 24%), rgb(116 134 120 / 16%) 68%);
+}
+
+.shred-strips,
+.shred-strip {
+  position: absolute;
+}
+
+.shred-strip {
+  inset: 0;
+  outline: 1px solid rgb(55 68 57 / 13%);
+}
+
+.shred-bin {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  border: 1px solid rgb(57 73 62 / 33%);
+  border-top: 0;
+  border-bottom: 4px solid rgb(57 73 62 / 39%);
+  border-radius: inherit;
+  background:
+    linear-gradient(105deg, rgb(255 255 255 / 39%), transparent 22% 74%, rgb(57 73 62 / 10%)),
+    repeating-linear-gradient(90deg, rgb(57 73 62 / 12%) 0 1px, transparent 1px 18px);
+  box-shadow: inset 0 -12px 26px -18px rgb(57 73 62 / 55%);
+}
+
+.shred-cancel {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  translate: -50% 0;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  padding-inline: 12px;
+  border: 1px solid transparent;
+  background: var(--pp-desk);
+  color: var(--pp-ink);
+  font: 500 15px/1 var(--pp-serif);
+  cursor: pointer;
+}
+
+.shred-cancel:hover {
+  border-color: var(--line);
+  background: var(--pp-paper);
+}
+
+.shred-cancel kbd {
+  padding: 3px 5px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  font: 11px/1 var(--font-mono, monospace);
+}

@@ -7,6 +7,21 @@ All significant commits, architectural reorganizations, and cross-agent updates 
 
 ## Log Entries
 
+### [2026-11-30T17:23:59+05:30] Shredder pacing and swarm fade
+
+- **Commit** `192cce71` on `codex/preprint-shredder` with Codex as writer
+- **Change** Extended the visible alignment, feed and drop by 1.5 seconds. The existing swarm fades across the resting shredder, and the rig retires at full incoming opacity. Escape during the overlap restores the page without bringing the rig back.
+- **Verification** `npm run check` passed with 50 unit tests and a verified production build. All 18 focused browser scenarios passed in Chromium, Firefox and WebKit. The local Chromium frame probe confirmed the two layers overlap and cancellation restores focus.
+- **Status** Pushed and opened [PR #8](https://github.com/Adeel0-0/portfolio/pull/8) into `main`. Writer released.
+
+### [2026-11-30T17:15:06+05:30] Paper shredder replacement
+
+- **Commit** `3c563684` (`feat(preprint): replace the paper shredder`)
+- **Agent and branch** Codex on `codex/preprint-shredder`, based on `d62d6678`
+- **Change** Replaced the useLayouts effect with a Preprint-styled port of the MIT [Ruji Labs Shredder](https://motion.rujilabs.com/patterns/shredder/). The viewport-visible paper feeds into the cutter and drops as printed strips before the existing cursor swarm takes over. Added Escape and visible Cancel during the feed, focus continuity through the handoff, and recovery when the swarm script is unavailable.
+- **Verification** `npm run check` passed with 50 unit tests and 8 built pages. CI-settings `npm run test:browser` exited 0 across Chromium, Firefox and WebKit with 120 first-pass results, four expected skips and two WebKit passes on retry. All shredder cases passed on the first attempt in the three engines. Local preview and visual capture verified.
+- **Status** Writer released. Local commits.
+
 ### [2026-11-22] - Shred & rebuild button (Preprint)
 - **Agent**: Claude (Claude Code desktop session)
 - **Branch**: `feat/shred-swarm`, base `e26a5835` (main after PR #6)

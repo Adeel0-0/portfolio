@@ -56,28 +56,101 @@ test("cross-references and footnotes are real links that go both ways", async ({
   await expect(page).toHaveURL(/#fnref-1$/);
 });
 
-test("Shred & rebuild shreds the paper, hands over to the swarm and cleans up", async ({
+test("Shred & rebuild can be cancelled before feeding the printed paper to the swarm on retry", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1366, height: 860 });
   await page.goto("/");
   const button = page.locator("#shred-toggle");
+  const rig = page.locator(".shred-rig");
+  const swarm = page.locator("swarm-rebuild");
   await expect(button).toBeVisible();
-  await button.click();
-  // The shredder rig appears while the paper is fed through.
-  await expect(page.locator(".shred-rig")).toHaveCount(1);
-  // Then the swarm engine takes over with the real page intact underneath.
-  await expect(page.locator("swarm-rebuild")).toHaveCount(1, { timeout: 15000 });
+  await button.focus();
+  const originalScroll = await page.evaluate(() => {
+    window.scrollTo({ top: 120, behavior: "instant" });
+    return scrollY;
+  });
+  expect(originalScroll).toBeGreaterThan(0);
+
+  await page.keyboard.press("Enter");
+  await expect(rig).toHaveCount(1);
+  await expect(button).toBeDisabled();
+  await page.keyboard.press("Escape");
+  await expect(rig).toHaveCount(0, { timeout: 1000 });
+  await expect(swarm).toHaveCount(0);
+  await expect(button).toBeEnabled();
+  await expect(button).toBeFocused();
+  expect(await page.evaluate(() => scrollY)).toBe(originalScroll);
+
+  await button.evaluate((trigger) => {
+    let activatedAt: number | undefined;
+    trigger.addEventListener(
+      "click",
+      () => { activatedAt = performance.now(); },
+      { capture: true, once: true },
+    );
+    window.addEventListener(
+      "swarm:start",
+      () => {
+        const scene = document.querySelector(".shred-rig .shred-scene");
+        if (activatedAt !== undefined) {
+          trigger.dataset.shredElapsed = String(performance.now() - activatedAt);
+        }
+        if (scene) trigger.dataset.shredSceneOpacity = getComputedStyle(scene).opacity;
+      },
+      { once: true },
+    );
+  });
+  await page.keyboard.press("Enter");
+  await expect(rig.locator(".shred-head")).toBeVisible();
+  await expect(rig.locator(".shred-strip").first()).toContainText(
+    "Engineering Useful Intelligence",
+  );
+  await expect(page.locator("#sec-intro")).toHaveCount(1);
+  // The swarm starts over the resting machine, with the real page intact underneath.
+  await expect(swarm).toHaveCount(1, { timeout: 15000 });
+  const handoff = await button.evaluate((trigger) => ({
+    elapsed: Number(trigger.dataset.shredElapsed),
+    opacity: trigger.dataset.shredSceneOpacity,
+  }));
+  expect(handoff.elapsed).toBeGreaterThanOrEqual(3250);
+  expect(handoff.opacity).toBe("1");
+  await expect(swarm.getByRole("button", { name: "Exit rebuild" })).toBeFocused();
   expect(
     await page.evaluate(() => ({
       animations: document.querySelector("#site-shell")!.getAnimations().length,
       transform: getComputedStyle(document.querySelector("#site-shell")!).transform,
     })),
   ).toEqual({ animations: 0, transform: "none" });
+  await expect(rig).toHaveCount(0);
+  await expect(swarm).toHaveCount(1);
   await page.keyboard.press("Escape");
-  await expect(page.locator("swarm-rebuild")).toHaveCount(0, { timeout: 5000 });
-  await expect(page.locator(".shred-rig")).toHaveCount(0);
+  await expect(swarm).toHaveCount(0, { timeout: 5000 });
+  await expect(rig).toHaveCount(0);
   await expect(button).toBeEnabled();
+  await expect(button).toBeFocused();
+  expect(await page.evaluate(() => scrollY)).toBe(originalScroll);
+});
+
+test("Shred & rebuild restores the paper when the swarm script fails", async ({ page }) => {
+  await page.setViewportSize({ width: 1366, height: 860 });
+  await page.route("**/swarm-cursors.js", (route) => route.abort());
+  await page.goto("/");
+
+  const button = page.locator("#shred-toggle");
+  const rig = page.locator(".shred-rig");
+  await button.click();
+  await expect(rig).toHaveCount(1);
+  await expect(rig).toHaveCount(0);
+  await expect(page.locator("swarm-rebuild")).toHaveCount(0);
+  await expect(page.locator("#shred-status")).toHaveText(
+    "Paper restored. The rebuild animation is unavailable.",
+  );
+  await expect(button).toBeEnabled();
+  await expect(button).toBeFocused();
+  await expect(page.getByRole("heading", { level: 1 })).toContainText(
+    "Engineering Useful Intelligence",
+  );
 });
 
 test("Shred & rebuild is absent in F1, under reduced motion and on phones", async ({

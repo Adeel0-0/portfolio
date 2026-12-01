@@ -12,11 +12,14 @@
 > `?mode=minimal`) select it. The boot terminal is unchanged and its look is
 > never used inside the site.
 >
-> **Shred & rebuild (2026-11-22).** A Preprint-only top-bar button feeds the
-> paper through a shredder (port of the MIT useLayouts Paper Shred Button,
-> `src/scripts/shred-swarm.ts`) and then hands over to the swarm-cursors
-> rebuild (`public/swarm-cursors.js`, loaded on intent). Desktop pointers only;
-> absent in F1, under reduced motion, without JavaScript and below 760px.
+> **Shred & rebuild (updated 2026-11-30).** A Preprint-only top-bar button
+> feeds a copy of the visible paper through a steel head and drops printed
+> strips into a basket. The stage adapts the MIT-licensed
+> [Ruji Labs Shredder](https://motion.rujilabs.com/patterns/shredder/) and
+> hands off to the owner's cursor swarm (`public/swarm-cursors.js`).
+> The resting shredder dissolves as the swarm's desk fades in. Both effects
+> load on intent. Cancel or Escape restores the paper.
+> Available above 760px with a fine pointer, JavaScript and full motion.
 
 Date: 2026-11-05. Source brief: owner's `PORTFOLIO-REDESIGN-PROMPT.md`, with the
 owner's adjustments of the same day: CI/CD-friendly, pictures and YouTube videos
