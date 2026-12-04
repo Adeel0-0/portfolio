@@ -12,7 +12,9 @@
   --pp-highlight: #fff1a8;
   --pp-rule: #141414;
   --pp-shadow: 0 1px 2px rgba(0, 0, 0, 0.08), 0 12px 40px rgba(0, 0, 0, 0.08);
-  --pp-serif: "STIX Two Text Variable", "STIX Two Text", "Times New Roman", serif;
+  --pp-serif: "IBM Plex Serif", Georgia, "Times New Roman", serif;
+  /* The paper's apparatus: running head, table numbers and status, footnotes. */
+  --pp-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
   --pp-sheet: 980px;
   --pp-pad-x: 64px;
 
@@ -218,7 +220,8 @@
     display: flex;
     justify-content: space-between;
     gap: 16px;
-    font-size: 13px;
+    font-family: var(--pp-mono);
+    font-size: 12px;
     color: var(--pp-muted);
     padding-bottom: 6px;
     border-bottom: 0.75px solid var(--pp-rule);
@@ -445,6 +448,11 @@
     padding: 6px 12px;
     vertical-align: top;
   }
+  /* Row number and status are data, set in the mono. */
+  & .pp-table :is(.pp-num, .pp-status) {
+    font-family: var(--pp-mono);
+    font-size: 13px;
+  }
   & .pp-table :is(th, td):first-child {
     padding-left: 0;
   }
@@ -476,8 +484,9 @@
     padding: 10px 0 0 18px;
     border-top: 0.75px solid var(--pp-rule);
     max-width: 60%;
-    font-size: 13px;
-    line-height: 1.4;
+    font-family: var(--pp-mono);
+    font-size: 12px;
+    line-height: 1.5;
     color: var(--pp-muted);
   }
 
