@@ -1,8 +1,9 @@
 # Portfolio rebuild checkpoint
 
-## Preprint font switch to IBM Plex: 2026-12-04 (IN PROGRESS)
+## Preprint font switch to IBM Plex: 2026-12-04
 
-- Writer: Claude (desktop session), worktree `design-system-extraction-205135`, branch `feat/preprint-plex-font` from `fde2936e`.
+- Complete. Writer released by Claude. PR #9 (https://github.com/Adeel0-0/portfolio/pull/9) into `main`, Auto-fix on; not merged or deployed. Checks: `npm run check` passed; `CI=1 npm run test:browser` 122 passed, 4 skipped, exit 0; production preview confirmed Plex in Preprint and Saira (no Plex) in F1. No local processes left running. Pickup: review and merge PR #9.
+- Was: Claude (desktop session), worktree `design-system-extraction-205135`, branch `feat/preprint-plex-font` from `fde2936e`.
 - Objective (owner, 2026-12-04): replace STIX Two Text with IBM Plex Serif + IBM Plex Mono in Preprint only, after comparing them in the design system's TypeSpecimen card (https://claude.ai/artifact/7gE6vq6NFjNqRUuSsbva9E). F1 and the boot terminal must not change.
 - Plan: swap `@fontsource-variable/stix-two-text` for `@fontsource/ibm-plex-serif` + `@fontsource/ibm-plex-mono` 5.3.0 (OFL); serif everywhere it was STIX; Plex Mono for the running head, table #/status and footnotes; run `npm run check` and the browser suite; update the design system tokens.
 

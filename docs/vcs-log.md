@@ -7,6 +7,13 @@ All significant commits, architectural reorganizations, and cross-agent updates 
 
 ## Log Entries
 
+### [2026-12-04] IBM Plex type for Preprint
+
+- **Commits** `f6caab14` (deps), `d475429a` (feat), `2fae42a0` (docs) on `feat/preprint-plex-font`, base `fde2936e`, with Claude as writer
+- **Change** At the owner's request, after a side-by-side trial in the design system, Preprint sets in IBM Plex Serif instead of STIX Two Text, with IBM Plex Mono for the running head, the table's row number and status, and footnotes. `@fontsource/ibm-plex-serif` and `@fontsource/ibm-plex-mono` 5.3.0 (OFL) replace `@fontsource-variable/stix-two-text`. Sizes, colours and layout unchanged. F1 and the boot terminal untouched.
+- **Verification** `npm run check` passed (typecheck, lint, unit tests, 8 pages, 255 references, home JS 9.9 KB gzip). `CI=1 npm run test:browser`: 122 passed on first attempt, 4 skipped by existing conditions, exit 0, across Chromium, Chromium-WebGL, Firefox and WebKit. Production preview checked in Chromium: Preprint computes Plex Serif and Plex Mono where intended and loads only those six faces; F1 computes Saira and loads no Plex face.
+- **Status** Pushed; [PR #9](https://github.com/Adeel0-0/portfolio/pull/9) into `main` with Auto-fix on. Writer released.
+
 ### [2026-11-30T17:23:59+05:30] Shredder pacing and swarm fade
 
 - **Commit** `192cce71` on `codex/preprint-shredder` with Codex as writer
