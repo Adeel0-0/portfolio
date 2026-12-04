@@ -12,6 +12,14 @@
 > `?mode=minimal`) select it. The boot terminal is unchanged and its look is
 > never used inside the site.
 >
+> **Type (updated 2026-12-04).** At the owner's request Preprint now sets in
+> IBM Plex Serif, with IBM Plex Mono for the paper's apparatus (running head,
+> table row numbers and status, footnotes), both OFL via `@fontsource` 5.3.0.
+> STIX Two Text is gone. Sizes, colours and layout are unchanged; F1 still uses
+> Saira. Current Preprint design system (Preprint only):
+> https://claude.ai/artifact/7gE6vq6NFjNqRUuSsbva9E, which keeps a
+> before-and-after TypeSpecimen card.
+>
 > **Shred & rebuild (updated 2026-11-30).** A Preprint-only top-bar button
 > feeds a copy of the visible paper through a steel head and drops printed
 > strips into a basket. The stage adapts the MIT-licensed

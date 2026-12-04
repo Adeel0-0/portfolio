@@ -1,5 +1,11 @@
 # Portfolio rebuild checkpoint
 
+## Preprint font switch to IBM Plex: 2026-12-04 (IN PROGRESS)
+
+- Writer: Claude (desktop session), worktree `design-system-extraction-205135`, branch `feat/preprint-plex-font` from `fde2936e`.
+- Objective (owner, 2026-12-04): replace STIX Two Text with IBM Plex Serif + IBM Plex Mono in Preprint only, after comparing them in the design system's TypeSpecimen card (https://claude.ai/artifact/7gE6vq6NFjNqRUuSsbva9E). F1 and the boot terminal must not change.
+- Plan: swap `@fontsource-variable/stix-two-text` for `@fontsource/ibm-plex-serif` + `@fontsource/ibm-plex-mono` 5.3.0 (OFL); serif everywhere it was STIX; Plex Mono for the running head, table #/status and footnotes; run `npm run check` and the browser suite; update the design system tokens.
+
 ## Shredder pacing and PR: 2026-11-30
 
 - Complete. Writer released by Codex. Worktree `portfolio-shredder`, branch `codex/preprint-shredder`, base `d62d6678`, starting HEAD `f5513867`. The owner approved the prior design and requested a 1–2 second extension, a cleaner disappearance, a push and a PR to `main`.
