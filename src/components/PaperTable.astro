@@ -33,7 +33,7 @@ const status = (s: string) =>
     <tbody>
       {projects.map((project, i) => (
         <tr data-project data-skills={JSON.stringify(project.data.skills)}>
-          <td>{i + 1}</td>
+          <td class="pp-num">{i + 1}</td>
           <td>
             <a href={`/projects/${project.id}/`}>{project.data.title}</a>
             {footnotes[project.id] && (
@@ -50,7 +50,7 @@ const status = (s: string) =>
           </td>
           <td>{project.data.category}</td>
           {withRole && <td>{project.data.role}</td>}
-          <td>{status(project.data.status)}</td>
+          <td class="pp-status">{status(project.data.status)}</td>
         </tr>
       ))}
     </tbody>
