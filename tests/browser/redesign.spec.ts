@@ -5,6 +5,8 @@ test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => {
     try {
       sessionStorage.setItem("preloader:seen", "1");
+      // F1 mode is not public yet; these journeys use its preview tab.
+      sessionStorage.setItem("f1-preview", "1");
     } catch {
       /* Storage-denial tests run without it. */
     }

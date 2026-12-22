@@ -7,6 +7,13 @@ All significant commits, architectural reorganizations, and cross-agent updates 
 
 ## Log Entries
 
+### [2026-12-22] Hide the F1 mode button during development
+
+- **Commit** `8d07263b` on `claude/hide-f1-mode-button-533470`, base `45e467f3`, with Claude as writer
+- **Change** At the owner's request visitors no longer see the F1 mode button. `F1_PUBLIC` in `src/lib/theme-state.ts` is the one switch, read by the prepaint gate and `theme.ts`. While it is `false`, a remembered F1 choice is ignored and `?mode=f1` previews F1, with its button, for that tab only. No F1 code, Preprint style or boot code changed. The boot Tab test's baseline now allows motion, because WebKit tabs to the first button (now Shred & rebuild).
+- **Verification** `npm run check` passed (50 unit tests, 8 pages, 255 references, home JS 9.9 KB gzip). Browser suite with CI settings, run per engine: 131 passed, 4 skipped by existing conditions, across Chromium, Chromium-WebGL, Firefox and WebKit. Header checked at 1440, 768 and 390 px.
+- **Status** Pushed with a PR into `main`. Writer released.
+
 ### [2026-12-04] IBM Plex type for Preprint
 
 - **Commits** `f6caab14` (deps), `d475429a` (feat), `2fae42a0` (docs) on `feat/preprint-plex-font`, base `fde2936e`, with Claude as writer
