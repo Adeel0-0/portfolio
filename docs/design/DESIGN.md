@@ -99,6 +99,12 @@ request is made on arrival.
 
 ## Mode switch
 
+- **Hidden for now (owner, 2026-12-22):** while the site is in development,
+  `F1_PUBLIC = false` in `src/lib/theme-state.ts` hides the button and ignores a
+  remembered F1 choice, so visitors always get Preprint. Opening any page with
+  `?mode=f1` previews F1, with its button, for the rest of that tab. Set
+  `F1_PUBLIC` to `true` to bring the button back; the points below then apply to
+  everyone.
 - One button in the header on every route, `aria-pressed` plus a filled dot.
 - **Precedence:** `?mode=f1|minimal` in the URL → remembered choice
   (`localStorage["portfolio-theme"]`) → Minimal. A URL choice is also

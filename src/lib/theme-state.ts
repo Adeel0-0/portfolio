@@ -1,4 +1,12 @@
 export type Theme = "professional" | "f1";
+/**
+ * F1 mode is hidden from visitors while the site is in development (owner,
+ * 2026-12-22). Set this to true to give everyone the header button again.
+ * Until then, opening any page with ?mode=f1 previews F1 in that tab.
+ */
+export const F1_PUBLIC: boolean = false;
+/** sessionStorage key, "1" in a tab that opened a ?mode=f1 link. */
+export const F1_PREVIEW_KEY = "f1-preview";
 export const THEME_COLORS: Record<Theme, string> = {
   // The internal id stays "professional" for stored choices; it is the Preprint look.
   professional: "#e9e6df",

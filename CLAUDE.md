@@ -34,6 +34,8 @@ desk; internal theme id `professional`) and optional F1 mode.
   Both modes share content, routes and links. Owner decision 2026-11-05:
   F1 may use its own composition (home pit wall, case-study rail); keep
   the single toggle and its transition. See `docs/design/DESIGN.md`.
+  Since 2026-12-22 the toggle is hidden from visitors (`F1_PUBLIC` in
+  `src/lib/theme-state.ts`); preview F1 with `?mode=f1`. Do not remove F1 code.
 - Every page is prerendered and there are no on-demand routes. The Vercel
   adapter stays for deployment (`docs/deployment.md`).
 - The retired Next.js app is recoverable from tag `legacy-next-final`. See

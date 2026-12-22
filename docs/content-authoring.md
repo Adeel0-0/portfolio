@@ -84,6 +84,8 @@ Contact information and location live in `src/data/profile.ts`. New editorial co
 
 ## Theme behavior
 
+F1 mode is currently hidden from visitors (`F1_PUBLIC` in `src/lib/theme-state.ts`). To preview it, open any page with `?mode=f1`; the button then shows in that tab only. The rest of this section describes the public behavior.
+
 Minimal is the default. The header's F1 mode button stores a validated preference; a `?mode=f1` or `?mode=minimal` link takes precedence and is remembered. F1 mode has its own home composition (the pit wall) and case-study rail; see `docs/design/DESIGN.md`. An intentional entrance runs the brief Lights Out sequence when its scene is ready, otherwise a quick sweep. Reloading and normal navigation restore the selected mode immediately. Reduced motion skips the scene. No effect continues rendering after the transition finishes.
 
 ## Earlier versions

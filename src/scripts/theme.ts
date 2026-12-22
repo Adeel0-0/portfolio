@@ -1,5 +1,11 @@
-import { writeStorage } from "../lib/storage";
-import { parseTheme, ThemeSession, THEME_COLORS } from "../lib/theme-state";
+import { readStorage, writeStorage } from "../lib/storage";
+import {
+  F1_PREVIEW_KEY,
+  F1_PUBLIC,
+  parseTheme,
+  ThemeSession,
+  THEME_COLORS,
+} from "../lib/theme-state";
 import type { SceneHandle } from "./f1-scene";
 import { BOOT } from "../lib/boot-sequence";
 
@@ -312,7 +318,13 @@ if (toggle) {
       }
     }
   }
-  toggle.hidden = false;
+  // Whoever is in F1 always gets the button, even without storage: it is the
+  // way back out.
+  toggle.hidden = !(
+    F1_PUBLIC ||
+    state.desired === "f1" ||
+    readStorage("session", F1_PREVIEW_KEY) === "1"
+  );
   toggle.setAttribute("aria-pressed", String(state.desired === "f1"));
   root.dataset.transition = "idle";
   toggle.addEventListener("pointerenter", prepareIntent);

@@ -5,6 +5,8 @@ import { join } from "node:path";
 
 test.beforeEach(async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
+  // F1 mode is not public yet; these checks use its preview tab.
+  await page.addInitScript(() => sessionStorage.setItem("f1-preview", "1"));
 });
 
 test("case studies show both authored description parts", async ({ page }) => {

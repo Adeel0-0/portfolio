@@ -179,9 +179,12 @@ for (const key of ["Tab", "Enter"]) {
     if (key === "Tab") {
       await page.emulateMedia({ reducedMotion: "reduce" });
       await page.goto("/");
+      // Loading with reduced motion skips the boot. Allow motion again before
+      // measuring: it brings back Shred & rebuild, the first button WebKit tabs to.
+      await page.emulateMedia({ reducedMotion: "no-preference" });
+      await expect(page.locator("#shred-toggle")).toBeVisible();
       await page.keyboard.press("Tab");
       expectedFocus = await page.evaluate(focusTarget);
-      await page.emulateMedia({ reducedMotion: "no-preference" });
     }
     await page.goto("/");
     await expect(page.locator(".boot-terminal")).toBeVisible();

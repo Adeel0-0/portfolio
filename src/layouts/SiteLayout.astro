@@ -15,7 +15,7 @@ import "../styles/boot.css";
 import PaperShredder from "../components/PaperShredder.astro";
 import { person } from "../data/site";
 import { BOOT } from "../lib/boot-sequence";
-import { THEME_COLORS } from "../lib/theme-state";
+import { F1_PREVIEW_KEY, F1_PUBLIC, THEME_COLORS } from "../lib/theme-state";
 import { resumeHref } from "../lib/content";
 
 interface Props {
@@ -54,16 +54,26 @@ const links = [
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <title>{title}</title>
-    <script is:inline define:vars={{ themeColors: THEME_COLORS }}>
+    <script
+      is:inline
+      define:vars={{
+        themeColors: THEME_COLORS,
+        f1Public: F1_PUBLIC,
+        previewKey: F1_PREVIEW_KEY,
+      }}
+    >
       // Mode precedence: an explicit ?mode=f1|preprint URL choice (minimal is
       // the old name of preprint, kept for shared links), then the remembered
-      // choice, then Preprint. A URL choice is also remembered.
+      // choice, then Preprint. A URL choice is also remembered. While F1 is not
+      // public, a remembered choice counts only in a tab that opened ?mode=f1,
+      // so nobody lands in F1 without the button that leaves it.
       let mode = null;
       try {
         const param = new URLSearchParams(location.search).get("mode");
         if (param === "f1" || param === "preprint" || param === "minimal") {
           mode = param === "f1" ? "f1" : "professional";
           try {
+            if (mode === "f1") sessionStorage.setItem(previewKey, "1");
             localStorage.setItem("portfolio-theme", mode);
           } catch {
             /* Storage is optional; the URL still applies to this page. */
@@ -73,7 +83,11 @@ const links = [
         /* Unusual URL APIs: fall back to the remembered choice. */
       }
       try {
-        if (mode === null) mode = localStorage.getItem("portfolio-theme");
+        if (
+          mode === null &&
+          (f1Public || sessionStorage.getItem(previewKey) === "1")
+        )
+          mode = localStorage.getItem("portfolio-theme");
       } catch {
         /* Storage is optional. */
       }
