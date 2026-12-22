@@ -1,5 +1,15 @@
 # Portfolio rebuild checkpoint
 
+## Hide the F1 button: 2026-12-22
+
+- Complete. Commit `8d07263b`, pushed with a PR into `main`; not merged or deployed. Writer released by Claude. Worktree `design-system-extraction-3f34d8`, branch `claude/hide-f1-mode-button-533470` from `45e467f3`.
+- Objective (owner): hide the F1 mode button while the site is still in development. F1 code stays; Preprint and the boot terminal are unchanged.
+- Decision: one constant, `F1_PUBLIC` in `src/lib/theme-state.ts`, read by the prepaint gate and `theme.ts`. While `false`: no button, a remembered F1 choice is ignored (it would strand the visitor), and `?mode=f1` previews F1 with its button for that tab (`sessionStorage["f1-preview"]`).
+- Changed: `src/lib/theme-state.ts`, `src/scripts/theme.ts`, `src/layouts/SiteLayout.astro`, `tests/browser/f1-visibility.spec.ts` (new), preview opt-in in `portfolio`, `presentation` and `redesign` specs, `boot-terminal.spec.ts` (Tab test baseline only: WebKit tabs to the first button, now Shred & rebuild; boot code untouched), `CLAUDE.md`, `docs/design/DESIGN.md`, `docs/content-authoring.md`.
+- Checks: `npm run check` passed (50 unit tests, 8 pages, 255 references, home JS 9.9 KB gzip). Browser suite with CI settings, run per engine: 131 passed, 4 skipped by existing conditions (Chromium 42, Chromium-WebGL 3, Firefox 43, WebKit 43). Header checked at 1440, 768 and 390 px.
+- Noted, not changed: the Preprint header wordmark sits about 8 px below the navigation (15 px text in a 30 px line box). It predates this change.
+- No processes left running. Pickup: review and merge the PR from this branch.
+
 ## Preprint font switch to IBM Plex: 2026-12-04
 
 - Complete. Writer released by Claude. PR #9 (https://github.com/Adeel0-0/portfolio/pull/9) into `main`, Auto-fix on; not merged or deployed. Checks: `npm run check` passed; `CI=1 npm run test:browser` 122 passed, 4 skipped, exit 0; production preview confirmed Plex in Preprint and Saira (no Plex) in F1. No local processes left running. Pickup: review and merge PR #9.
